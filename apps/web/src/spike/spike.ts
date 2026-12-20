@@ -30,7 +30,9 @@ function wire(buttonId: string, outputId: string, action: () => Promise<unknown>
   });
 }
 
-async function getJson(path: string): Promise<{ browserMs: number; body: Json; vercelId: string | null }> {
+async function getJson(
+  path: string,
+): Promise<{ browserMs: number; body: Json; vercelId: string | null }> {
   const startedAt = performance.now();
   const response = await fetch(path);
   const body = (await response.json()) as Json;
@@ -130,6 +132,9 @@ wire('blob-btn', 'blob-out', async () => {
 element('google-link').addEventListener('click', (event) => {
   if (!redirectUri) {
     event.preventDefault();
-    show('google-uri', 'Press "Show environment" first, then register the URI shown here in Google Cloud.');
+    show(
+      'google-uri',
+      'Press "Show environment" first, then register the URI shown here in Google Cloud.',
+    );
   }
 });

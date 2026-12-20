@@ -6,17 +6,48 @@
     <meta name="robots" content="noindex" />
     <title>Platform spike (throwaway)</title>
     <style>
-      body { font-family: system-ui, sans-serif; max-width: 52rem; margin: 1rem auto; padding: 0 1rem; line-height: 1.4; }
-      section { border: 1px solid #ccc; border-radius: 8px; padding: 0.75rem 1rem; margin: 1rem 0; }
-      h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
-      button, select { font: inherit; padding: 0.4rem 0.8rem; margin: 0.2rem 0.4rem 0.2rem 0; }
-      pre { background: #f4f4f4; color: #111; padding: 0.5rem; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
-      .note { color: #555; font-size: 0.9rem; }
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 52rem;
+        margin: 1rem auto;
+        padding: 0 1rem;
+        line-height: 1.4;
+      }
+      section {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        margin: 1rem 0;
+      }
+      h2 {
+        margin: 0 0 0.5rem;
+        font-size: 1.1rem;
+      }
+      button,
+      select {
+        font: inherit;
+        padding: 0.4rem 0.8rem;
+        margin: 0.2rem 0.4rem 0.2rem 0;
+      }
+      pre {
+        background: #f4f4f4;
+        color: #111;
+        padding: 0.5rem;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .note {
+        color: #555;
+        font-size: 0.9rem;
+      }
     </style>
   </head>
   <body>
     <h1>Platform spike (throwaway)</h1>
-    <p class="note">Step 4 measurements. This page and its API routes are deleted after the ADR is written.</p>
+    <p class="note">
+      Step 4 measurements. This page and its API routes are deleted after the ADR is written.
+    </p>
 
     <section>
       <h2>0. Where am I running?</h2>
@@ -26,7 +57,9 @@
 
     <section>
       <h2>1. Baseline: requests that do no work (5 times)</h2>
-      <p class="note">Browser time minus about 0 ms of server work = your network plus Vercel's overhead.</p>
+      <p class="note">
+        Browser time minus about 0 ms of server work = your network plus Vercel's overhead.
+      </p>
       <button id="baseline-btn">Run baseline</button>
       <pre id="baseline-out"></pre>
     </section>
@@ -41,11 +74,23 @@
     <section>
       <h2>3. Neon after idle</h2>
       <p class="note">
-        Wait at least 6 minutes without touching the site or the database, then press Run once. It runs
-        twice: the first call after idle, then straight away a second (warm) call.
+        Wait at least 6 minutes without touching the site or the database, then press Run once. It
+        runs twice: the first call after idle, then straight away a second (warm) call.
       </p>
-      <label>Connection <select id="db-via"><option value="pooled">pooled (DATABASE_URL)</option><option value="direct">direct (DIRECT_URL)</option></select></label>
-      <label>Retry <select id="db-retry"><option value="off">off</option><option value="on">on</option></select></label>
+      <label
+        >Connection
+        <select id="db-via">
+          <option value="pooled">pooled (DATABASE_URL)</option>
+          <option value="direct">direct (DIRECT_URL)</option>
+        </select></label
+      >
+      <label
+        >Retry
+        <select id="db-retry">
+          <option value="off">off</option>
+          <option value="on">on</option>
+        </select></label
+      >
       <button id="db-btn">Run</button>
       <pre id="db-out"></pre>
     </section>
@@ -53,7 +98,10 @@
     <section>
       <h2>4. Photo upload to Blob, then sharp</h2>
       <input id="blob-file" type="file" accept="image/jpeg,image/png,image/webp" />
-      <label><input id="blob-original" type="checkbox" /> Upload the original (skip the browser shrink)</label>
+      <label
+        ><input id="blob-original" type="checkbox" /> Upload the original (skip the browser
+        shrink)</label
+      >
       <button id="blob-btn">Upload and process</button>
       <pre id="blob-out"></pre>
     </section>

@@ -20,7 +20,9 @@ interface OauthCookie {
 
 /** The address Google must be told about. It is built from the host the browser used. */
 export function googleRedirectUri(req: Request): string {
-  const host = (req.get('x-forwarded-host') ?? req.get('host') ?? 'localhost').split(',')[0]?.trim();
+  const host = (req.get('x-forwarded-host') ?? req.get('host') ?? 'localhost')
+    .split(',')[0]
+    ?.trim();
   const isLocal = host?.startsWith('localhost') || host?.startsWith('127.');
   return `${isLocal ? 'http' : 'https'}://${host}${COOKIE_PATH}/google/callback`;
 }
@@ -89,7 +91,9 @@ export function googleStart(req: Request, res: Response): void {
 }
 
 function asRecord(value: unknown): Record<string, unknown> | undefined {
-  return typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : undefined;
+  return typeof value === 'object' && value !== null
+    ? (value as Record<string, unknown>)
+    : undefined;
 }
 
 function decodeIdToken(idToken: string): Record<string, unknown> | undefined {
@@ -141,7 +145,13 @@ export async function googleCallback(req: Request, res: Response): Promise<void>
 
     const idToken = typeof tokens?.id_token === 'string' ? tokens.id_token : undefined;
     if (!idToken) {
-      res.json({ ok: false, step: 'token exchange failed', status: tokenResponse.status, tokens, redirectUri });
+      res.json({
+        ok: false,
+        step: 'token exchange failed',
+        status: tokenResponse.status,
+        tokens,
+        redirectUri,
+      });
       return;
     }
 
@@ -167,6 +177,8 @@ export async function googleCallback(req: Request, res: Response): Promise<void>
       serverMs: round1(performance.now() - startedAt),
     });
   } catch (caught: unknown) {
-    res.status(500).json({ ok: false, step: 'unexpected error', error: describeError(caught), redirectUri });
+    res
+      .status(500)
+      .json({ ok: false, step: 'unexpected error', error: describeError(caught), redirectUri });
   }
 }

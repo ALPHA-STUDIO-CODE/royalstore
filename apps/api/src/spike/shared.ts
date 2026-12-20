@@ -17,7 +17,8 @@ export interface DescribedError {
 
 export function describeError(error: unknown): DescribedError {
   const isObject = typeof error === 'object' && error !== null;
-  const code = isObject && 'code' in error && typeof error.code === 'string' ? error.code : undefined;
+  const code =
+    isObject && 'code' in error && typeof error.code === 'string' ? error.code : undefined;
 
   return {
     name: error instanceof Error ? error.name : 'NonError',

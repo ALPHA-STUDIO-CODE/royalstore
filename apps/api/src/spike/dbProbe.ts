@@ -26,7 +26,9 @@ export async function dbProbe(req: Request, res: Response): Promise<void> {
   const connectionString = via === 'direct' ? process.env.DIRECT_URL : process.env.DATABASE_URL;
 
   if (!connectionString) {
-    res.status(500).json({ error: `${via === 'direct' ? 'DIRECT_URL' : 'DATABASE_URL'} is not set` });
+    res
+      .status(500)
+      .json({ error: `${via === 'direct' ? 'DIRECT_URL' : 'DATABASE_URL'} is not set` });
     return;
   }
 
