@@ -28,10 +28,6 @@
     "typescript-eslint": "^8.38.0"
   },
   "pnpm": {
-    "onlyBuiltDependencies": [
-      "@prisma/engines",
-      "esbuild",
-      "prisma"
-    ]
+    "onlyBuiltDependencies": ["@prisma/engines", "bcrypt", "esbuild", "prisma", "sharp"]
   }
 }

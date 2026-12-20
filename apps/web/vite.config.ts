@@ -7,6 +7,10 @@ export default defineConfig({
     port: 5173,
     proxy: { '/api': 'http://localhost:3001' },
   },
+  build: {
+    // SPIKE: the second page is the measurement page at /spike.html.
+    rollupOptions: { input: { main: 'index.html', spike: 'spike.html' } },
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],

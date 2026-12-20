@@ -9,6 +9,7 @@ import { createOriginCheck } from './http/originCheck.js';
 import { requestId } from './http/requestId.js';
 import { securityHeaders } from './http/securityHeaders.js';
 import { createHealthRouter } from './routes/health.js';
+import { createSpikeRouter } from './spike/index.js'; // SPIKE ONLY
 
 const JSON_BODY_LIMIT = '100kb';
 
@@ -49,6 +50,7 @@ export function createApp(options: CreateAppOptions = {}): Express {
       retry: options.dbRetry,
     }),
   );
+  app.use('/api/spike', createSpikeRouter()); // SPIKE ONLY
 
   applyErrorHandling(app);
 
