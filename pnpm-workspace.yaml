@@ -4,3 +4,17 @@ allowBuilds:
   '@prisma/engines': set this to true or false
   esbuild: set this to true or false
   prisma: set this to true or false
+overrides:
+  '@vitest/mocker@>=2.1.0-beta.7 <4.1.12': ^4.1.12
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
+  effect@<=3.22.0: ^3.22.1
+  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
+  mysql2@<=3.24.6: ^3.25.0
+  parse5@>=7.0.0 <8.1.1: ^8.1.1
+  semver@>=6.0.0 <6.3.2: ^6.3.2
+  semver@>=7.0.0 <7.8.6: ^7.8.6
+  tinypool@<2.1.2: ^2.1.2
+  vite@>=7.0.0 <7.3.8: ^7.3.8
+  vitest@>=2.1.0 <4.1.11: ^4.1.11
+  ws@>=8.0.0 <8.23.0: ^8.23.0

@@ -4,7 +4,7 @@ Online store built from Product and Technical Specification v1.2. See `docs/` fo
 
 ## Requirements
 
-- Node.js 20.19 or newer (22 recommended, see `.nvmrc`)
+- Node.js 26 (the LTS line, see `.nvmrc`)
 - pnpm 10
 
 ## Commands
